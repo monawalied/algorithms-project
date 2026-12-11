@@ -22,13 +22,21 @@ def set_block(start: int, target: bool, state: list[bool], toggles: list[int]) -
         set_block(start + 1, True, state, toggles)
         set_block(start + 2, False, state, toggles)
         toggle(start, state, toggles)
-        set_block(start + 2, True, state, toggles)
+
+
+def turnOffSwitches(n: int) -> tuple[int,list[int]]:
+    """Turn n initially-on switches off and return the toggle sequence."""
+    if n <= 0:
+        raise ValueError("n must be a positive integer")
+
+    state = [True] * n
+    toggles: list[int] = []
+    set_block(0, False, state, toggles)
+    return (len(toggles),toggles)
 
 
 if __name__ == "__main__":
-    n=int(input("Enter number of switches: "))
-    if n > 0:
-        state, toggles = [True] * n, []
-        set_block(0, False, state, toggles)
-        print(f"Number of toggles: {len(toggles)}")
-        print(f"Toggles sequence: {toggles}")
+    n = int(input("Enter number of switches: "))
+    toggles, minMoves = turnOffSwitches(n)
+    print(f"Number of toggles: {minMoves}")
+    print(f"Toggles sequence: {toggles}")
