@@ -1,6 +1,6 @@
 def toggle(i: int, state: list[bool], toggles: list[int]) -> None:
     state[i] = not state[i]
-    toggles.append(i + 1)                 # 1-indexed switch number
+    toggles.append(i + 1)                 
     print("Switches:", state)
 
 
@@ -17,12 +17,12 @@ def set_block(start: int, target: bool, state: list[bool], toggles: list[int]) -
         set_block(start + 2, False, state, toggles)   # clear everything after start+1
         toggle(start, state, toggles)                 # now `start` may toggle
         set_block(start + 2, True, state, toggles)    # everything after start+1 back ON
-        set_block(start + 1, False, state, toggles)   # turn off the rest
+        set_block(start + 1, False, state, toggles)   # turn off the rest (repeat till all of switches are off)
     else:                                 # mirror image
         set_block(start + 1, True, state, toggles)
         set_block(start + 2, False, state, toggles)
         toggle(start, state, toggles)
-
+        set_block(start + 2, True, state, toggles)
 
 def turnOffSwitches(n: int) -> tuple[int,list[int]]:
     """Turn n initially-on switches off and return the toggle sequence."""
@@ -37,6 +37,6 @@ def turnOffSwitches(n: int) -> tuple[int,list[int]]:
 
 if __name__ == "__main__":
     n = int(input("Enter number of switches: "))
-    toggles, minMoves = turnOffSwitches(n)
+    minMoves,toggles = turnOffSwitches(n)
     print(f"Number of toggles: {minMoves}")
     print(f"Toggles sequence: {toggles}")
